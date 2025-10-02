@@ -1,4 +1,4 @@
-# STM32F411 Black Pill - LCD & Bluetooth Control System
+# STM32F411CEU6 Black Pill - LCD & Bluetooth Control System
 
 ## Project Overview
 This project implements an embedded system using the STM32F411 Black Pill microcontroller with:
