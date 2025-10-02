@@ -1,0 +1,40 @@
+[package]
+name = "lab1"
+version = "0.1.0"
+authors = ["Andrew <andrewmuchangi254@gmail.com>"]
+edition = "2021"
+
+[dependencies]
+cortex-m = "0.7"
+cortex-m-rt = "0.7"
+panic-halt = "0.2.0"
+defmt = "0.3"
+defmt-rtt = "0.4"
+panic-probe = { version = "0.3", features = ["print-defmt"] }
+embassy-stm32 = { version = "0.1.0", features = ["stm32f411ce", "defmt", "exti", "time-driver-any", "unstable-pac"] }
+embassy-time = { version = "0.3.0", features = ["defmt", "defmt-timestamp-uptime"] }
+embassy-executor = { version = "0.5.0", features = ["task-arena-size-32768", "arch-cortex-m", "executor-thread", "defmt", "integrated-timers"] }
+embedded-hal = "1.0"
+embedded-hal-0-2 = { package = "embedded-hal", version = "0.2.7", features = ["unproven"] }
+embedded-hal-async = "1.0"
+heapless = "0.9.1"
+hd44780-driver = "0.4.0"
+embassy-sync = "0.5.0"
+
+
+[dependencies.stm32f4xx-hal]
+version = "0.23.0"
+features = ["stm32f411", ]
+
+
+
+# Set the default for dependencies.
+[profile.dev.package."*"]
+opt-level = "s"
+
+[profile.release]
+codegen-units = 1
+incremental = false
+debug = true
+lto = true
+opt-level = "s"
